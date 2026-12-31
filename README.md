@@ -7,7 +7,8 @@
 This free GitHub pack gives you the quick win: an offline n8n demo, a failover routing blueprint, and the complete playbook. The paid pack adds the full Go source, the single-binary harness, and three API-backed production workflows.
 
 `Go` · `BYOK` · `Local-first` · `n8n-ready`
-
+> 🚀 **[Get the Full Paid Pack ($19 One-Time) on Gumroad →](https://zhufeng.gumroad.com/l/shadowflow)**
+> Includes full Go source code, single-binary harness, multi-API failover config, 4 playbooks, and 3 production n8n workflows.
 ---
 
 ## The five reasons builders switch
@@ -189,6 +190,6 @@ You can. ShadowFlow is for when you want session state, a verification loop, app
 
 The full pack is **$19 one time**. You get the complete Go source, the three production-oriented workflow templates, the full failover config, and the three-step quickstart. Bring your own keys and keep your data on your own machine.
 
-[Get the Full Ready-to-Run Pack ($19) →](YOUR_PAYMENT_URL)
+[Get the Full Ready-to-Run Pack ($19) →]([https://zhufeng.gumroad.com/l/shadowflow]
 
 *Unofficial community templates & wrapper (BYOK). Not affiliated with or endorsed by DeepSeek, n8n, Ollama, or any model provider.*
