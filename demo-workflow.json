@@ -1,0 +1,111 @@
+{
+  "name": "ShadowFlow Free Demo — Offline SEO Angle Generator",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "demo-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "549fadc7-6293-5308-a3f3-a601ddc0555b",
+              "name": "topic",
+              "value": "AI meeting notes for solo consultants",
+              "type": "string"
+            },
+            {
+              "id": "92be6b7d-0eae-5632-a253-067fb3c9a74d",
+              "name": "audience",
+              "value": "independent consultants and small agencies",
+              "type": "string"
+            },
+            {
+              "id": "83ee1a7c-acf3-5a00-b526-1b58a1acce41",
+              "name": "keyword",
+              "value": "AI meeting notes",
+              "type": "string"
+            },
+            {
+              "id": "85683de7-495e-501a-af7a-4a3ff9e431ad",
+              "name": "promise",
+              "value": "turn a 45-minute client call into a follow-up email in under five minutes",
+              "type": "string"
+            },
+            {
+              "id": "65363317-5dde-5bff-ae08-89a3511edcd9",
+              "name": "tone",
+              "value": "clear, specific, no hype",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "demo-brief",
+      "name": "Demo Brief",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -320,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const brief = $input.first().json;\nconst topic = String(brief.topic || \"your topic\").trim();\nconst keyword = String(brief.keyword || topic).trim();\nconst audience = String(brief.audience || \"your audience\").trim();\nconst promise = String(brief.promise || \"a clear outcome\").trim();\nconst slugBase = keyword.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/^-|-$/g, \"\") || \"content-angle\";\n\nconst angles = [\n  {\n    angle: \"Cost of inaction\",\n    searchIntent: \"Problem-aware\",\n    seoTitle: `${keyword}: what slow manual work is really costing ${audience}`,\n    metaDescription: `A practical look at the hidden hours behind ${topic} and how to reclaim them.`,\n    hook: `If ${topic} still eats hours every week, the real cost is not software. It is the work you did not get to.`,\n    outline: [\"The hidden hours behind the manual process\", \"Three places the workflow breaks\", `The outcome: ${promise}`, \"A five-minute self-check\"],\n    cta: \"Audit one recurring workflow this week and estimate its true time cost.\"\n  },\n  {\n    angle: \"Before-and-after workflow\",\n    searchIntent: \"Solution-aware\",\n    seoTitle: `A faster ${keyword} workflow without adding more tools`,\n    metaDescription: `See how a leaner ${keyword} process moves from raw input to a useful follow-up.`,\n    hook: \"The goal is not more automation. It is fewer minutes between a good conversation and a useful follow-up.\",\n    outline: [\"Map the current workflow\", \"Keep the human review step\", `Move from raw input to ${promise}`, \"Measure minutes saved\"],\n    cta: \"Draw your current workflow and mark the slowest handoff.\"\n  },\n  {\n    angle: \"Mistake checklist\",\n    searchIntent: \"Problem-aware\",\n    seoTitle: `${keyword}: 7 mistakes that make follow-ups feel generic`,\n    metaDescription: `Seven common ${keyword} mistakes and the practical fixes that make output more useful.`,\n    hook: \"Generic output is rarely a model problem. It is usually a missing-input problem.\",\n    outline: [\"Skipping audience context\", \"Confusing a summary with action items\", \"Removing the human edit pass\", \"Building a repeatable checklist\"],\n    cta: \"Save the checklist and use it before your next batch.\"\n  },\n  {\n    angle: \"Buyer checklist\",\n    searchIntent: \"Commercial investigation\",\n    seoTitle: `How to choose ${keyword} without locking yourself into one API`,\n    metaDescription: `Questions to ask about ownership, routing, privacy, and fallback before choosing a ${keyword} tool.`,\n    hook: \"The best tool is the one you can leave. Ask where your data, keys, and workflows actually live.\",\n    outline: [\"Bring your own key\", \"Check retry and failover behavior\", \"Confirm where session data is stored\", \"Run a ten-minute exit test\"],\n    cta: \"Use these four questions in your next vendor demo.\"\n  }\n];\n\nreturn angles.map((angle, index) => ({\n  json: {\n    ...angle,\n    rank: index + 1,\n    slug: `${slugBase}-${index + 1}`,\n    keyword,\n    topic,\n    audience,\n    promise,\n    demo: true,\n    nextStep: \"This free demo is offline. The paid pack adds API-backed n8n templates and the ShadowFlow Go harness.\"\n  }\n}));"
+      },
+      "id": "demo-angles",
+      "name": "Generate Content Angles",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -60,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Demo Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demo Brief": {
+      "main": [
+        [
+          {
+            "node": "Generate Content Angles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7c7f6a37-4132-558a-a6b1-b3c5c304fb32",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
